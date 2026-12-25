@@ -1,0 +1,47 @@
+[project]
+name = "freeact"
+version = "1.0.0"
+description = "FreeAct: Demonstration-Free Robot Adaptation via Action-Grounded Generated Videos (Jittor inference and analysis)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "freeact/tokenizers/laq/LICENSE"]
+authors = [
+    { name = "Zhe-Han Mo" },
+    { name = "Jia-Ning Li" },
+    { name = "Jiaxi Song" },
+    { name = "Meng-Hao Guo" },
+    { name = "Shi-Min Hu" },
+]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "jittor==1.3.11.0",
+    "numpy<2",
+    "pyarrow==21.0.0",         # pyarrow >= 22 needs numpy 2, which Jittor 1.3.11 does not support
+    "av==15.1.0",              # pinned video decoder
+    "pillow",
+    "tokenizers",
+    "jinja2",
+    "huggingface-hub",
+    "scipy<1.16",              # 1.16+ bundles OpenBLAS >= 0.3.29: after any fork() (Jittor forks on import) the next threaded LAPACK call deadlocks
+    "tqdm",
+    "matplotlib",
+    "scikit-learn",
+    "umap-learn",
+]
+
+[project.urls]
+Homepage = "https://freeact.pages.dev/"
+Paper = "https://freeact.pages.dev/FreeAct.pdf"
+Repository = "https://github.com/Mo-ZheHan/FreeAct-Jittor"
+Models = "https://huggingface.co/Mo-ZheHan/FreeAct"
+Data = "https://huggingface.co/datasets/Mo-ZheHan/FreeAct-Data"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["freeact*"]
+
+[tool.setuptools.package-data]
+"freeact.tokenizers.laq" = ["LICENSE"]
